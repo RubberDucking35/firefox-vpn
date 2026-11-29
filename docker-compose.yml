@@ -1,0 +1,36 @@
+services:
+  gluetun:
+    image: qmcgaw/gluetun:v3
+    container_name: gluetun-firefox
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - VPN_SERVICE_PROVIDER=cyberghost
+      - VPN_TYPE=openvpn
+      - OPENVPN_USER=${OPENVPN_USER}
+      - OPENVPN_PASSWORD=${OPENVPN_PASSWORD}
+      - SERVER_COUNTRIES=${VPN_COUNTRY}
+      - TZ=Europe/Paris
+    volumes:
+      - ./gluetun:/gluetun
+    ports:
+      - 127.0.0.1:3001:3001
+    restart: unless-stopped
+
+  firefox:
+    image: linuxserver/firefox:latest
+    container_name: firefox-vpn
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Paris
+    volumes:
+      - ./config:/config
+    shm_size: "1gb"
+    restart: unless-stopped
