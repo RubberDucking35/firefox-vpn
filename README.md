@@ -3,7 +3,7 @@
 Firefox in a container, with all its traffic routed through a VPN using [Gluetun](https://github.com/qdm12/gluetun).
 If the VPN drops, Firefox has no Internet access (built-in kill switch).
 
-Companion repo for the blog post: [Firefox derrière un VPN avec gluetun](https://rubberducking.fr/)
+Companion repo for the blog post: [Firefox derrière un VPN avec gluetun](https://www.rubberducking.fr/posts/gluetun/)
 
 ## Requirements
 
